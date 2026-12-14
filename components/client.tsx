@@ -171,7 +171,7 @@ export function CommandPalette({ actions }: { actions: { label: string; href: st
     return () => clearTimeout(t);
   }, [qv]);
   const acts = actions.filter((a) => a.label.toLowerCase().includes(qv.toLowerCase()));
-  const items = [...results.map((r) => ({ ...r, group: r.type })), ...acts.map((a) => ({ type: "Action", title: a.label, href: a.href, group: "Quick actions" }))];
+  const items: { title: string; subtitle?: string; href: string; group: string }[] = [...results.map((r) => ({ title: r.title, subtitle: r.subtitle, href: r.href, group: r.type })), ...acts.map((a) => ({ title: a.label, href: a.href, group: "Quick actions" }))];
   const go = (href: string) => { ref.current?.close(); router.push(href); };
   return (<>
     <button type="button" className="btn" onClick={open} aria-keyshortcuts="Control+K Meta+K" style={{ minWidth: 220, justifyContent: "space-between", color: "var(--text-3)" }}>
@@ -191,7 +191,7 @@ export function CommandPalette({ actions }: { actions: { label: string; href: st
         {items.map((it, i) => (<React.Fragment key={i}>
           {(i === 0 || items[i - 1].group !== it.group) && <li className="group" role="presentation">{it.group}</li>}
           <li id={`cmd-${i}`} role="option" aria-selected={i === sel}><a href={it.href} onClick={(e) => { e.preventDefault(); go(it.href); }}>
-            <span>{it.title}</span>{"subtitle" in it && it.subtitle && <span className="subtle">{it.subtitle}</span>}</a></li>
+            <span>{it.title}</span>{it.subtitle && <span className="subtle">{it.subtitle}</span>}</a></li>
         </React.Fragment>))}
       </ul>
     </dialog>

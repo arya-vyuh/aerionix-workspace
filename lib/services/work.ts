@@ -3,6 +3,7 @@ import { ApiError, can, canManageProject, canSeeProject, Ctx, scopeOf } from "..
 import { nextNumber, one, q } from "../db";
 import { activity, audit, notify } from "../api";
 import { ensureFolder } from "../company";
+import { checkRefs } from "./crud";
 
 export async function loadProject(ctx: Ctx, id: string, c?: PoolClient) {
   const p = await one(`select * from projects where id=$1 and company_id=$2`, [id, ctx.company.id], c);
@@ -13,6 +14,7 @@ export async function loadProject(ctx: Ctx, id: string, c?: PoolClient) {
 export async function createProject(c: PoolClient, ctx: Ctx, b: { name: string; code?: string | null; description?: string | null; owner_id?: string | null; department_id?: string | null; start_date?: string | null; due_date?: string | null; budget?: number | null; crm_company_id?: string | null; contact_id?: string | null; opportunity_id?: string | null; member_ids?: string[] }) {
   const s = scopeOf(ctx, "projects.manage");
   if (!s.all && !(b.department_id && s.departments.includes(b.department_id))) throw new ApiError(403, "You can create projects only in departments you manage.");
+  await checkRefs(ctx, { department_id: b.department_id, crm_company_id: b.crm_company_id, contact_id: b.contact_id, opportunity_id: b.opportunity_id });
   const code = b.code || (await nextNumber(c, ctx.company.id, "project", "PRJ"));
   const owner = b.owner_id ?? ctx.user.id;
   const ou = await one(`select id from users where id=$1 and company_id=$2`, [owner, ctx.company.id], c);

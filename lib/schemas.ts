@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { zOptText } from "./api";
+import { zDate, zOptId, zOptText } from "./api";
 
 export const VendorSchema = z.object({
   name: z.string().min(2).max(160), gstin: zOptText, city: zOptText, state: zOptText, contact_name: zOptText, email: z.string().email().nullable().optional().or(z.literal("").transform(() => null)),
@@ -12,3 +12,11 @@ export const PartSchema = z.object({
   uom: z.string().max(20).optional(), reorder_level: z.coerce.number().min(0).optional(),
 });
 export const PART_COLS = ["sku", "name", "description", "category", "material", "uom", "reorder_level"];
+
+export const EmployeeSchema = z.object({
+  name: z.string().min(2).max(120), work_email: z.string().email().nullable().optional().or(z.literal("").transform(() => null)), phone: zOptText, title: zOptText,
+  department_id: zOptId, manager_id: zOptId, employment_status: z.enum(["onboarding", "active", "on_leave", "notice", "exited"]).optional(),
+  employment_type: z.enum(["full_time", "part_time", "contract", "intern"]).optional(), start_date: zDate.nullable().optional(), location: zOptText,
+  skills: z.array(z.string()).optional(), shift_id: zOptId,
+  date_of_birth: zDate.nullable().optional(), pan: zOptText, bank_account: zOptText, ifsc: zOptText, annual_ctc: z.coerce.number().min(0).nullable().optional(), end_date: zDate.nullable().optional(),
+});
