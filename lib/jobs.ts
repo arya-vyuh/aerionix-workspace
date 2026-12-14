@@ -1,3 +1,4 @@
+import nodemailer, { type Transporter } from "nodemailer";
 import { one, q } from "./db";
 
 /** Process due jobs. Run by scripts/worker.ts (cron/loop) and visible + retryable in Settings → Background jobs. */
@@ -25,8 +26,17 @@ async function sendEmail(companyId: string | null, to: string, subject: string, 
     await q(`insert into email_outbox(company_id, to_email, subject, body, status, error) values ($1,$2,$3,$4,'skipped','Email provider not configured (SMTP_URL unset)')`, [companyId, to, subject, body]);
     return;
   }
-  throw new Error("SMTP sending is not implemented in this build; set up a provider adapter in lib/jobs.ts");
+  const row = await one(`insert into email_outbox(company_id, to_email, subject, body, status) values ($1,$2,$3,$4,'queued') returning id`, [companyId, to, subject, body]);
+  try {
+    transport ??= nodemailer.createTransport(process.env.SMTP_URL);
+    await transport.sendMail({ from: process.env.EMAIL_FROM ?? "Aerionix Workspace <no-reply@localhost>", to, subject, text: body });
+    await q(`update email_outbox set status='sent', sent_at=now() where id=$1`, [row.id]);
+  } catch (e: any) {
+    await q(`update email_outbox set status='failed', error=$2 where id=$1`, [row.id, String(e?.message ?? e).slice(0, 500)]);
+    throw e; // the job is retried with backoff, then shown as failed in Settings
+  }
 }
+let transport: Transporter | undefined;
 
 async function handle(j: any) {
   const p = j.payload ?? {};

@@ -6,6 +6,7 @@ import { PageHead, Status, Table, Card } from "@/components/ui";
 import { BillForm, ReceiveForm } from "@/components/purchasing-client";
 import { date, dateTime, inr, qty } from "@/lib/format";
 import { projectFinancials } from "@/lib/services/finance";
+import { poScopeSql } from "@/lib/services/purchasing";
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const ctx = await need(); needModule(ctx, "purchasing");
@@ -15,7 +16,9 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
                         where po.id=$1 and po.company_id=$2`, [id, ctx.company.id]);
   if (!po) notFound();
   const projectView = po.project_id && canSeeProject(ctx, { id: po.project_id, owner_id: po.owner_id, department_id: po.department_id });
-  if (!can(ctx, "purchasing.read") && !projectView && po.requester_id !== ctx.user.id) notFound();
+  const sp: unknown[] = [id];
+  const inScope = can(ctx, "purchasing.read") && !!(await one(`select 1 from purchase_orders po where po.id=$1 and ${poScopeSql(ctx, sp)}`, sp));
+  if (!inScope && !projectView && po.requester_id !== ctx.user.id) notFound();
   const lines = await q(`select * from po_lines where po_id=$1 order by kind desc, description`, [id]);
   const receipts = await q(`select g.*, u.name by_name, (select json_agg(json_build_object('qty', l.qty_received, 'desc', pl.description)) from goods_receipt_lines l join po_lines pl on pl.id=l.po_line_id where l.receipt_id=g.id) lines
                             from goods_receipts g join users u on u.id=g.received_by where g.po_id=$1 order by g.created_at`, [id]);

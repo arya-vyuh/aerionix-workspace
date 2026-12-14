@@ -66,10 +66,10 @@ export default async function Home() {
               text={`${inrShort(Number(p.actual) + Number(p.open_commit))} / ${inrShort(p.budget)}`} /></a>)}</div>}
           <p className="subtle" style={{ marginTop: 8 }}>Bar = actual costs + open purchase commitments (before GST) against budget.</p>
         </Card>
-        <Card title="Customer pipeline" actions={<a className="btn sm" href="/crm">Open CRM</a>}>
+        {co.pipeline.length > 0 && <Card title="Customer pipeline" actions={<a className="btn sm" href="/crm">Open CRM</a>}>
           <div className="bars">{["qualification", "proposal", "negotiation", "won"].map((s) => { const r = co.pipeline.find((p) => p.stage === s); const max = Math.max(...co.pipeline.map((p) => Number(p.amount)), 1);
             return <a key={s} href={`/crm?stage=${s}`} style={{ textDecoration: "none" }}><Bar label={`${label(s)} (${r?.n ?? 0})`} value={Number(r?.amount ?? 0)} max={max} text={inr(r?.amount ?? 0, { decimals: 0 })} /></a>; })}</div>
-        </Card>
+        </Card>}
       </div>
     </>}
     <p className="subtle" style={{ marginTop: 24 }}>Dashboard data loaded in {ms} ms on the server.</p>

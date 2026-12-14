@@ -1,8 +1,8 @@
 import { api, audit } from "@/lib/api";
 import { q } from "@/lib/db";
-import { ApiError, can, employeeScopeSql, projectScopeSql, requireModule, requirePerm } from "@/lib/ctx";
+import { ApiError, can, employeeScopeSql, projectScopeSql, requireModule, requirePerm, scopeOf } from "@/lib/ctx";
 import { redactEmployee } from "@/lib/services/people";
-import { prScopeSql } from "@/lib/services/purchasing";
+import { prScopeSql, poScopeSql } from "@/lib/services/purchasing";
 
 const csv = (rows: Record<string, any>[], cols: string[]) =>
   [cols.join(","), ...rows.map((r) => cols.map((c) => { const v = r[c] ?? ""; const s = Array.isArray(v) ? v.join("; ") : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(","))].join("\n");
@@ -28,10 +28,12 @@ export const GET = api<{ resource: string }>(async (ctx, _req, { resource }) => 
     cols = ["number", "title", "status", "created"];
   } else if (resource === "purchase-orders") {
     requireModule(ctx, "purchasing"); requirePerm(ctx, "purchasing.read");
-    rows = await q(`select po.number, v.name vendor, po.status, po.issue_date, po.subtotal, po.tax, po.total, po.legal_entity_name from purchase_orders po join vendors v on v.id=po.vendor_id where po.company_id=$1 order by po.number`, [ctx.company.id]);
+    const p: unknown[] = [ctx.company.id];
+    rows = await q(`select po.number, v.name vendor, po.status, po.issue_date, po.subtotal, po.tax, po.total, po.legal_entity_name from purchase_orders po join vendors v on v.id=po.vendor_id where po.company_id=$1 and ${poScopeSql(ctx, p)} order by po.number`, p);
     cols = ["number", "vendor", "status", "issue_date", "subtotal", "tax", "total", "legal_entity_name"];
   } else if (resource === "invoices") {
     requireModule(ctx, "finance"); requirePerm(ctx, "finance.read");
+    if (!scopeOf(ctx, "finance.read").all) throw new ApiError(403, "Customer invoices are limited to company-wide finance roles.");
     rows = await q(`select number, issue_date, due_date, subtotal, tax, total, amount_received, status from invoices where company_id=$1 order by number`, [ctx.company.id]);
     cols = ["number", "issue_date", "due_date", "subtotal", "tax", "total", "amount_received", "status"];
   } else if (resource === "audit") {

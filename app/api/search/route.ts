@@ -1,7 +1,7 @@
 import { api } from "@/lib/api";
 import { q } from "@/lib/db";
-import { can, Ctx, employeeScopeSql, projectScopeSql } from "@/lib/ctx";
-import { prScopeSql } from "@/lib/services/purchasing";
+import { can, Ctx, employeeScopeSql, projectScopeSql, scopeOf } from "@/lib/ctx";
+import { poScopeSql, prScopeSql } from "@/lib/services/purchasing";
 import { docScopeSql } from "@/lib/services/documents";
 
 /** Global search. Every source applies the same server-side access predicate as its list page. */
@@ -32,7 +32,8 @@ export async function search(ctx: Ctx, term: string) {
     tasks.push(run(`select pr.id, pr.number, pr.title, pr.status from purchase_requests pr where pr.company_id=$1 and (pr.number ilike $2 or pr.title ilike $2) and ${prScopeSql(ctx, p)} limit 5`, p,
       (r) => ({ type: "Purchase requests", title: `${r.number} ${r.title}`, subtitle: r.status, href: `/purchasing/requests/${r.id}` })));
     if (can(ctx, "purchasing.read")) {
-      tasks.push(run(`select po.id, po.number, v.name from purchase_orders po join vendors v on v.id=po.vendor_id where po.company_id=$1 and (po.number ilike $2 or v.name ilike $2) limit 5`, [ctx.company.id, like],
+      const pp: unknown[] = [ctx.company.id, like];
+      tasks.push(run(`select po.id, po.number, v.name from purchase_orders po join vendors v on v.id=po.vendor_id where po.company_id=$1 and (po.number ilike $2 or v.name ilike $2) and ${poScopeSql(ctx, pp)} limit 5`, pp,
         (r) => ({ type: "Purchase orders", title: r.number, subtitle: r.name, href: `/purchasing/orders/${r.id}` })));
       tasks.push(run(`select id, name, city from vendors where company_id=$1 and (name ilike $2 or array_to_string(capabilities,' ') ilike $2) limit 5`, [ctx.company.id, like],
         (r) => ({ type: "Vendors", title: r.name, subtitle: r.city, href: `/purchasing/vendors/${r.id}` })));
@@ -44,7 +45,7 @@ export async function search(ctx: Ctx, term: string) {
     tasks.push(run(`select id, name, city from crm_companies where company_id=$1 and name ilike $2 limit 5`, [ctx.company.id, like], (r) => ({ type: "Customers", title: r.name, subtitle: r.city, href: `/crm/companies/${r.id}` })));
     tasks.push(run(`select id, name, stage from opportunities where company_id=$1 and name ilike $2 limit 5`, [ctx.company.id, like], (r) => ({ type: "Opportunities", title: r.name, subtitle: r.stage, href: `/crm/opportunities/${r.id}` })));
   }
-  if (m.has("finance") && can(ctx, "finance.read")) {
+  if (m.has("finance") && scopeOf(ctx, "finance.read").all) {
     tasks.push(run(`select id, number, description from invoices where company_id=$1 and (number ilike $2 or description ilike $2) limit 5`, [ctx.company.id, like], (r) => ({ type: "Invoices", title: r.number, subtitle: r.description, href: `/finance/invoices/${r.id}` })));
   }
   if (m.has("documents")) {

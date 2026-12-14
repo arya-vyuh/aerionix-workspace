@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import { need } from "@/lib/page";
 import { approvalDetail } from "@/lib/approvals";
@@ -31,7 +32,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   } else if (a.entity_type === "attendance_correction" || a.entity_type === "overtime_request") {
     const t = a.entity_type === "attendance_correction" ? "attendance_corrections" : "overtime_requests";
     const r = await one(`select * from ${t} where id=$1`, [a.entity_id]);
-    details = <dl className="props">{Object.entries(r).filter(([k]) => ["work_date", "requested_check_in", "requested_check_out", "minutes", "reason"].includes(k)).map(([k, v]) => <><dt key={k}>{label(k)}</dt><dd key={k + "v"}>{String(v instanceof Date ? v.toLocaleString("en-GB", { timeZone: "Asia/Kolkata" }) : v)}</dd></>)}</dl>;
+    details = <dl className="props">{Object.entries(r).filter(([k]) => ["work_date", "requested_check_in", "requested_check_out", "minutes", "reason"].includes(k)).map(([k, v]) => <Fragment key={k}><dt>{label(k)}</dt><dd>{String(v instanceof Date ? v.toLocaleString("en-GB", { timeZone: "Asia/Kolkata" }) : v)}</dd></Fragment>)}</dl>;
   }
   return <div className="content">
     <PageHead title={a.title} crumbs={[{ href: "/approvals", label: "Approvals" }]} meta={`${label(a.kind)} request`} />

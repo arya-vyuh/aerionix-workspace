@@ -4,6 +4,7 @@ import { can } from "@/lib/ctx";
 import { Forbidden, PageHead, Status, Table, Empty } from "@/components/ui";
 import { FilterBar } from "@/components/client";
 import { PurchasingTabs } from "../tabs";
+import { poScopeSql } from "@/lib/services/purchasing";
 import { date, inr, label, qty } from "@/lib/format";
 export const metadata = { title: "Purchase orders" };
 export default async function Page({ searchParams }: { searchParams: SP }) {
@@ -11,7 +12,7 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
   if (!can(ctx, "purchasing.read")) return <Forbidden what="purchase orders" />;
   const sp = await searchParams;
   const params: unknown[] = [ctx.company.id];
-  let where = "po.company_id=$1";
+  let where = `po.company_id=$1 and ${poScopeSql(ctx, params)}`;
   if (sp.status) { params.push(sp.status); where += ` and po.status=$${params.length}`; }
   if (sp.q) { params.push(`%${sp.q}%`); where += ` and (po.number ilike $${params.length} or v.name ilike $${params.length})`; }
   const rows = await q(`select po.*, v.name vendor, p.code project_code,

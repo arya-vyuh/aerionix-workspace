@@ -17,6 +17,7 @@ const TONE: Record<string, string> = {
   active: "ok", approved: "ok", done: "ok", received: "ok", paid: "ok", won: "ok", completed: "ok", on_track: "ok", hired: "ok", issued: "info", open: "info",
   pending: "warn", pending_approval: "warn", in_review: "warn", partially_received: "warn", partially_paid: "warn", at_risk: "warn", in_progress: "info", sourcing: "info", submitted: "info", evaluating: "info", ordered: "info", selected: "ok", onboarding: "info", notice: "warn",
   rejected: "bad", blocked: "bad", off_track: "bad", lost: "bad", cancelled: "bad", void: "bad", overdue: "bad", failed: "bad", exited: "", withdrawn: "", draft: "", todo: "", closed: "",
+  ok: "ok", queued: "info", running: "info", sent: "ok", skipped: "warn", invited: "info", disabled: "bad", reimbursed: "ok", on_hold: "warn"
 };
 export function Status({ s, text }: { s: string | null | undefined; text?: string }) {
   if (!s) return <span className="subtle">—</span>;

@@ -22,7 +22,7 @@ export type FieldDef = {
 
 export function Form(props: {
   fields: (FieldDef | FieldDef[])[]; action: string; method?: string; submitLabel?: string; initial?: Record<string, any>;
-  redirect?: string; idempotent?: boolean; successMessage?: string; extra?: Record<string, any>; cancelHref?: string; resetOnSuccess?: boolean;
+  redirect?: string; idempotent?: boolean; successMessage?: string; resultField?: string; resultLabel?: string; extra?: Record<string, any>; cancelHref?: string; resetOnSuccess?: boolean;
 }) {
   const router = useRouter();
   const [values, setValues] = useState<Record<string, any>>(() => ({ ...(props.initial ?? {}) }));
@@ -49,7 +49,8 @@ export function Form(props: {
         payload[f.name] = v;
       }
       const data = await apiFetch(props.action, { method: props.method ?? "POST", body: payload, idem: props.idempotent ? key.current : undefined });
-      setMsg({ kind: "ok", text: props.successMessage ?? (data.replayed ? "Already saved earlier — nothing duplicated." : "Saved.") });
+      const extraText = props.resultField && data[props.resultField] ? ` ${props.resultLabel ?? props.resultField}: ${data[props.resultField]}` : "";
+      setMsg({ kind: "ok", text: (props.successMessage ?? (data.replayed ? "Already saved earlier — nothing duplicated." : "Saved.")) + extraText });
       key.current = newKey();
       if (props.resetOnSuccess) setValues({ ...(props.initial ?? {}) });
       if (props.redirect) router.push(props.redirect.replace("{id}", data.id ?? ""));

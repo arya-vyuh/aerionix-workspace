@@ -43,6 +43,15 @@ export function prScopeSql(ctx: Ctx, params: unknown[], alias = "pr") {
   return `(${parts.join(" or ")})`;
 }
 
+/** POs (alias po) visible to the viewer: company-wide purchasing.read sees all; others see POs of their projects or PRs in their scope. */
+export function poScopeSql(ctx: Ctx, params: unknown[]) {
+  if (scopeOf(ctx, "purchasing.read").all || scopeOf(ctx, "stores.receive").all || scopeOf(ctx, "finance.bills").all) return "true";
+  const parts: string[] = [];
+  if (ctx.projectIds.length) { params.push(ctx.projectIds); parts.push(`po.project_id = any($${params.length}::uuid[])`); }
+  parts.push(`exists (select 1 from purchase_requests pr where pr.id = po.pr_id and ${prScopeSql(ctx, params)})`);
+  return `(${parts.join(" or ")})`;
+}
+
 export async function getPR(ctx: Ctx, id: string, db: Db = undefined as any) {
   const params: unknown[] = [id, ctx.company.id];
   const pr = await one(`select pr.*, u.name requester_name, p.name project_name, p.code project_code, p.owner_id project_owner_id, d.name department_name
