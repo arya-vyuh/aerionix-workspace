@@ -35,15 +35,16 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
     <PeopleTabs ctx={ctx} current="/people/leave" />
     <div className="split"><div className="stack">
       <Card title={`Team calendar · ${first.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })}`} actions={<><a className="btn sm" href={`?month=${prev}`} aria-label="Previous month">‹</a><a className="btn sm" href={`?month=${next}`} aria-label="Next month">›</a></>}>
-        <div className="cal" role="grid" aria-label="Team absences">
-          {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => <div key={d} className="subtle" role="columnheader" style={{ padding: 4 }}>{d}</div>)}
+        <ul className="cal" aria-label="Team absences by day" style={{ listStyle: "none", padding: 0, margin: 0 }}>
+          {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => <li key={d} className="subtle" aria-hidden="true" style={{ padding: 4 }}>{d}</li>)}
           {days.map((d) => { const iso = d.toISOString().slice(0, 10); const off = d.getUTCMonth() !== m - 1;
             const hs = holidays.filter((h) => h.date === iso), ab = absences.filter((a) => a.start_date <= iso && a.end_date >= iso);
-            return <div key={iso} className={`d ${off ? "off" : ""}`} role="gridcell" aria-label={`${date(iso)}: ${[...hs.map((h) => h.name), ...ab.map((a) => `${a.name} on leave${a.status === "pending" ? " (pending)" : ""}`)].join(", ") || "no absences"}`}>
+            return <li key={iso} className={`d ${off ? "off" : ""}`}>
+              <span className="sr-only">{`${date(iso)}: ${[...hs.map((h) => h.name), ...ab.map((a) => `${a.name} on leave${a.status === "pending" ? " (pending)" : ""}`)].join(", ") || "no absences"}`}</span>
               <span aria-hidden="true">{d.getUTCDate()}</span>
               {hs.map((h) => <span key={h.name} className="ev hol" aria-hidden="true">{h.name}</span>)}
-              {ab.map((a) => <span key={a.employee_id} className="ev" aria-hidden="true">{a.name.split(" ")[0]}{a.status === "pending" ? " (pending)" : ""}</span>)}</div>; })}
-        </div>
+              {ab.map((a) => <span key={a.employee_id} className="ev" aria-hidden="true">{a.name.split(" ")[0]}{a.status === "pending" ? " (pending)" : ""}</span>)}</li>; })}
+        </ul>
         <p className="subtle" style={{ marginTop: 8 }}>Shows approved and pending absences for your department and team. Leave reasons are private and never shown here.</p>
       </Card>
       {mine.length > 0 && <Card title="My requests"><Table head={["Type", "Dates", "#Days", "Status"]}>{mine.map((r) => <tr key={r.id}><td><a className="row-link" href={`/people/leave/${r.id}`}>{r.name}</a></td><td>{date(r.start_date)} – {date(r.end_date)}</td><td className="num">{r.days}</td><td><Status s={r.status} /></td></tr>)}</Table></Card>}

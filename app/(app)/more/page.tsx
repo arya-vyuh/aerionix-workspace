@@ -1,6 +1,7 @@
 import { need } from "@/lib/page";
 import { NAV, SETTINGS_NAV, quickActions } from "@/lib/nav";
 import { PageHead } from "@/components/ui";
+import { LogoutButton } from "@/components/logout";
 export const metadata = { title: "More" };
 /** Mobile "More" menu: every section and quick action the person can use. */
 export default async function Page() {
@@ -15,5 +16,6 @@ export default async function Page() {
     </ul></nav>
     <h2 style={{ marginTop: 24 }}>Quick actions</h2>
     <ul className="menu-list">{quickActions(ctx).map((a) => <li key={a.href}><a href={a.href}>{a.label}</a></li>)}</ul>
+    <div style={{ marginTop: 24 }}><LogoutButton className="btn" /></div>
   </div>;
 }

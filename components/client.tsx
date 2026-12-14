@@ -175,7 +175,7 @@ export function CommandPalette({ actions }: { actions: { label: string; href: st
   const items: { title: string; subtitle?: string; href: string; group: string }[] = [...results.map((r) => ({ title: r.title, subtitle: r.subtitle, href: r.href, group: r.type })), ...acts.map((a) => ({ title: a.label, href: a.href, group: "Quick actions" }))];
   const go = (href: string) => { ref.current?.close(); router.push(href); };
   return (<>
-    <button type="button" className="btn" onClick={open} aria-keyshortcuts="Control+K Meta+K" style={{ minWidth: 220, justifyContent: "space-between", color: "var(--text-3)" }}>
+    <button type="button" className="btn cmd-trigger" onClick={open} aria-keyshortcuts="Control+K Meta+K" style={{ justifyContent: "space-between", color: "var(--text-3)" }}>
       <span>Search or jump to…</span><span className="mono hide-mobile">Ctrl K</span></button>
     <dialog ref={ref} className="cmd" aria-label="Search and quick actions" onClick={(e) => { if (e.target === ref.current) ref.current?.close(); }}>
       <input autoFocus placeholder="Search projects, people, POs, parts, customers…" value={qv} role="combobox" aria-expanded="true" aria-controls="cmd-list"
@@ -372,7 +372,7 @@ export function SavedFilters({ resource, filters, current }: { resource: string;
   const [name, setName] = useState("");
   const [adding, setAdding] = useState(false);
   return (
-    <div className="toolbar" aria-label="Saved filters">
+    <div className="toolbar" role="group" aria-label="Saved filters">
       {filters.map((f) => (
         <span key={f.id} style={{ display: "inline-flex", gap: 2 }}>
           <a className="chip" href={`?${f.query}`} aria-current={f.query === current ? "true" : undefined}>{f.name}</a>

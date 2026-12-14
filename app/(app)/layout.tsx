@@ -39,7 +39,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <div style={{ marginLeft: "auto" }} className="btn-row">
             <NotificationBell initialCount={unread.n} />
             <ThemeToggle initial={ctx.user.theme} />
-            <LogoutButton />
+            <LogoutButton className="btn ghost sm hide-mobile" />
           </div>
         </div>
         {!ctx.company.setup_completed_at && showSettings && <div className="alert info" style={{ margin: "12px 24px 0" }}>Setup isn't finished. <a className="link" href="/setup">Continue the setup wizard</a>.</div>}

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { need, needModule, deptOptions, SP } from "@/lib/page";
 import { q, one } from "@/lib/db";
-import { can, employeeInScope } from "@/lib/ctx";
+import { can, employeeInScope, isAdmin } from "@/lib/ctx";
 import { audit } from "@/lib/api";
 import { redactEmployee } from "@/lib/services/people";
 import { docScopeSql } from "@/lib/services/documents";
@@ -44,6 +44,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           : <Card title="Personal"><p className="subtle">Personal details are visible only to {e.name.split(" ")[0]} and HR.</p></Card>}
         {e._access.sensitive ? <Card title="Sensitive (restricted)"><dl className="props"><dt>Date of birth</dt><dd>{date(e.date_of_birth)}</dd><dt>PAN</dt><dd>{e.pan ?? "—"}</dd><dt>Bank account</dt><dd>{e.bank_account ?? "—"}</dd><dt>IFSC</dt><dd>{e.ifsc ?? "—"}</dd><dt>Annual CTC</dt><dd>{inr(e.annual_ctc, { decimals: 0 })}</dd></dl>
           {!e._access.self && <p className="subtle" style={{ marginTop: 8 }}>Your view of this section was recorded in the audit log.</p>}</Card> : null}
+        {!raw.user_id && (isAdmin(ctx) || can(ctx, "users.manage")) && <Card title="Sign-in access">
+          <p className="muted" style={{ marginTop: 0 }}>{e.name} has no sign-in yet. Inviting links this employee record to a new account, so nothing is entered twice.</p>
+          <Form action="/api/settings/users" extra={{ employee_id: id, name: raw.name, roles: [] }} submitLabel="Send invite" successMessage="Invited." resultField={process.env.SMTP_URL ? undefined : "invite_link"} resultLabel="Invite link"
+            initial={{ email: raw.work_email ?? raw.personal_email ?? "" }} fields={[{ name: "email", label: "Sign-in email", type: "email", required: true }]} />
+        </Card>}
       </div></div>}
     {tab === "leave" && <LeaveTab id={id} />}
     {tab === "documents" && <DocsTab id={id} ctx={ctx} hr={hrConf} />}

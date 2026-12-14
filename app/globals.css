@@ -70,6 +70,7 @@ p { margin: 0 0 var(--s3); }
 /* Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: var(--r-md); border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; font-weight: 500; cursor: pointer; text-decoration: none; white-space: nowrap; }
 .btn:hover { background: var(--surface-2); }
+.cmd-trigger { min-width: 220px; }
 .btn.primary { background: var(--brand); border-color: var(--brand); color: var(--brand-text); }
 .btn.primary:hover { filter: brightness(1.07); }
 .btn.danger { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--border)); }
@@ -211,7 +212,12 @@ dialog::backdrop { background: rgba(10,10,20,.4); }
   .sidebar { display: none; }
   .content { padding: var(--s4) var(--s3) 90px; }
   .topbar { padding: var(--s2) var(--s3); }
-  .g2, .g3, .g4 { grid-template-columns: 1fr; }
+  .g2, .g3 { grid-template-columns: 1fr; }
+  .g4 { grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--s3); }
+  .topbar { flex-wrap: nowrap; gap: var(--s2); }
+  .topbar .btn-row { flex-wrap: nowrap; gap: 4px; }
+  .topbar .cmd-trigger, .topbar > :first-child { min-width: 0; flex: 1; }
+  .kpi .value { font-size: 22px; }
   dl.props { grid-template-columns: 1fr; }
   .bar-row { grid-template-columns: 100px 1fr 80px; }
   .mobile-nav { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; background: var(--surface); border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); }

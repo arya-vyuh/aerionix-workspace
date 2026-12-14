@@ -12,6 +12,12 @@ export function rateLimit(key: string, max = 10, windowMs = 10 * 60_000) {
   h.n++;
   return h.n <= max;
 }
+/** Failed-attempt limiter: blocked() checks, fail() records a failure, clear() resets after success. */
+export const failures = {
+  blocked(key: string, max = 10, windowMs = 10 * 60_000) { const h = hits.get(key); return !!h && Date.now() - h.t <= windowMs && h.n >= max; },
+  fail(key: string, windowMs = 10 * 60_000) { const now = Date.now(); const h = hits.get(key); if (!h || now - h.t > windowMs) hits.set(key, { n: 1, t: now }); else h.n++; },
+  clear(key: string) { hits.delete(key); },
+};
 
 export async function startSession(res: NextResponse, userId: string, companyId: string, mfaPassed: boolean, ip: string | null, ua: string | null) {
   const token = randomToken();
