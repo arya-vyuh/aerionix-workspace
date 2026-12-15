@@ -13,10 +13,10 @@ export type Grant = { scope: "company" | "department" | "project" | "team" | "se
 
 export type Ctx = {
   sessionId: string;
-  user: { id: string; name: string; email: string; theme: string; mfaEnabled: boolean };
+  user: { id: string; name: string; email: string; theme: string; palette: string | null; mfaEnabled: boolean };
   company: {
     id: string; brand_name: string; legal_name: string; legal_address: string | null; gstin: string | null;
-    brand_color: string; currency: string; date_format: string; timezone: string; attendance_location_mode: string;
+    brand_color: string; default_palette: string; currency: string; date_format: string; timezone: string; attendance_location_mode: string;
     setup_completed_at: string | null; is_demo: boolean;
   };
   employee: { id: string; department_id: string | null; manager_id: string | null; name: string } | null;
@@ -38,7 +38,7 @@ export async function loadCtxFromToken(token: string | undefined, opts: { allowM
        where token_hash = $1 and revoked_at is null and expires_at > now()
      returning id, user_id, company_id, mfa_passed`, [sha256(token), SESSION_TTL_H()]);
   if (!s) return null;
-  const u = await one(`select id, name, email, theme, mfa_enabled, status from users where id = $1`, [s.user_id]);
+  const u = await one(`select id, name, email, theme, palette, mfa_enabled, status from users where id = $1`, [s.user_id]);
   if (!u || u.status !== "active") return null;
   if (u.mfa_enabled && !s.mfa_passed && !opts.allowMfaPending) return null;
   return buildCtx(s.id, u, s.company_id);
@@ -46,7 +46,7 @@ export async function loadCtxFromToken(token: string | undefined, opts: { allowM
 
 export async function buildCtx(sessionId: string, u: any, companyId: string): Promise<Ctx> {
   const [company, employee, mods, grants, projects] = await Promise.all([
-    one(`select id, brand_name, legal_name, legal_address, gstin, brand_color, currency, date_format, timezone,
+    one(`select id, brand_name, legal_name, legal_address, gstin, brand_color, default_palette, currency, date_format, timezone,
                 attendance_location_mode, setup_completed_at, is_demo from companies where id = $1`, [companyId]),
     one(`select id, department_id, manager_id, name from employees where user_id = $1 and company_id = $2`, [u.id, companyId]),
     q(`select module, enabled from company_modules where company_id = $1`, [companyId]),
@@ -81,7 +81,7 @@ export async function buildCtx(sessionId: string, u: any, companyId: string): Pr
   return {
     sessionId, company: company as any, employee: employee as any, modules, grants: map,
     roleKeys: [...new Set(grants.map((g) => g.key))],
-    user: { id: u.id, name: u.name, email: u.email, theme: u.theme, mfaEnabled: u.mfa_enabled },
+    user: { id: u.id, name: u.name, email: u.email, theme: u.theme, palette: u.palette ?? null, mfaEnabled: u.mfa_enabled },
     teamEmployeeIds, teamUserIds, projectIds: projects.map((p) => p.id),
     ip: h?.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null,
   };

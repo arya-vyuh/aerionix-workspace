@@ -1,167 +1,1431 @@
 [
   {
     "page": "/login",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "desktop",
     "violations": [],
-    "passes": 27
+    "passes": 28
   },
   {
     "page": "/",
-    "scheme": "light",
-    "viewport": "desktop",
-    "violations": [],
-    "passes": 28
-  },
-  {
-    "page": "/my-work",
-    "scheme": "light",
-    "viewport": "desktop",
-    "violations": [],
-    "passes": 26
-  },
-  {
-    "page": "/approvals",
-    "scheme": "light",
-    "viewport": "desktop",
-    "violations": [],
-    "passes": 23
-  },
-  {
-    "page": "/tasks",
-    "scheme": "light",
-    "viewport": "desktop",
-    "violations": [],
-    "passes": 28
-  },
-  {
-    "page": "/projects",
-    "scheme": "light",
-    "viewport": "desktop",
-    "violations": [],
-    "passes": 28
-  },
-  {
-    "page": "/people",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "desktop",
     "violations": [],
     "passes": 29
   },
   {
-    "page": "/people/leave",
-    "scheme": "light",
-    "viewport": "desktop",
-    "violations": [],
-    "passes": 28
-  },
-  {
-    "page": "/people/attendance",
+    "page": "/my-work",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "desktop",
     "violations": [],
     "passes": 27
   },
   {
-    "page": "/purchasing",
+    "page": "/approvals",
+    "palette": "aerionix",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 24
+  },
+  {
+    "page": "/tasks",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "desktop",
     "violations": [],
     "passes": 29
   },
   {
-    "page": "/purchasing/orders",
+    "page": "/projects",
+    "palette": "aerionix",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/people",
+    "palette": "aerionix",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/people/leave",
+    "palette": "aerionix",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/people/attendance",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "desktop",
     "violations": [],
     "passes": 28
   },
   {
+    "page": "/purchasing",
+    "palette": "aerionix",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/purchasing/orders",
+    "palette": "aerionix",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
     "page": "/purchasing/stock",
+    "palette": "aerionix",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 32
+  },
+  {
+    "page": "/purchasing/vendors",
+    "palette": "aerionix",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/crm",
+    "palette": "aerionix",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/finance",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "desktop",
     "violations": [],
     "passes": 31
   },
   {
-    "page": "/purchasing/vendors",
-    "scheme": "light",
-    "viewport": "desktop",
-    "violations": [],
-    "passes": 28
-  },
-  {
-    "page": "/crm",
-    "scheme": "light",
-    "viewport": "desktop",
-    "violations": [],
-    "passes": 29
-  },
-  {
-    "page": "/finance",
-    "scheme": "light",
-    "viewport": "desktop",
-    "violations": [],
-    "passes": 30
-  },
-  {
     "page": "/finance/expenses/new",
-    "scheme": "light",
-    "viewport": "desktop",
-    "violations": [],
-    "passes": 26
-  },
-  {
-    "page": "/documents",
-    "scheme": "light",
-    "viewport": "desktop",
-    "violations": [],
-    "passes": 28
-  },
-  {
-    "page": "/reports",
-    "scheme": "light",
-    "viewport": "desktop",
-    "violations": [],
-    "passes": 30
-  },
-  {
-    "page": "/settings",
-    "scheme": "light",
-    "viewport": "desktop",
-    "violations": [],
-    "passes": 26
-  },
-  {
-    "page": "/settings/roles",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "desktop",
     "violations": [],
     "passes": 27
   },
   {
-    "page": "/settings/approvals",
+    "page": "/documents",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "desktop",
     "violations": [],
-    "passes": 26
+    "passes": 29
   },
   {
-    "page": "/me",
+    "page": "/reports",
+    "palette": "aerionix",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 31
+  },
+  {
+    "page": "/settings",
+    "palette": "aerionix",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/settings/roles",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "desktop",
     "violations": [],
     "passes": 28
   },
   {
-    "page": "/more",
+    "page": "/settings/approvals",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "desktop",
     "violations": [],
-    "passes": 25
+    "passes": 27
+  },
+  {
+    "page": "/me",
+    "palette": "aerionix",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/more",
+    "palette": "aerionix",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 26
   },
   {
     "page": "/login",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 28
+  },
+  {
+    "page": "/",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/my-work",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/approvals",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 24
+  },
+  {
+    "page": "/tasks",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/projects",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/people",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/people/leave",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/people/attendance",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 28
+  },
+  {
+    "page": "/purchasing",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/purchasing/orders",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/purchasing/stock",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 32
+  },
+  {
+    "page": "/purchasing/vendors",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/crm",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/finance",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 31
+  },
+  {
+    "page": "/finance/expenses/new",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/documents",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/reports",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 31
+  },
+  {
+    "page": "/settings",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/settings/roles",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 28
+  },
+  {
+    "page": "/settings/approvals",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/me",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/more",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 26
+  },
+  {
+    "page": "/",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/my-work",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/approvals",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 24
+  },
+  {
+    "page": "/tasks",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/projects",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/people",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/people/leave",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/people/attendance",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 28
+  },
+  {
+    "page": "/purchasing",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/purchasing/orders",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/purchasing/stock",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 32
+  },
+  {
+    "page": "/purchasing/vendors",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/crm",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/finance",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 31
+  },
+  {
+    "page": "/finance/expenses/new",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/documents",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/reports",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 31
+  },
+  {
+    "page": "/settings",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/settings/roles",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 28
+  },
+  {
+    "page": "/settings/approvals",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/me",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/more",
+    "palette": "graphite",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 26
+  },
+  {
+    "page": "/",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/my-work",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/approvals",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 24
+  },
+  {
+    "page": "/tasks",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/projects",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/people",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/people/leave",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/people/attendance",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 28
+  },
+  {
+    "page": "/purchasing",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/purchasing/orders",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/purchasing/stock",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 32
+  },
+  {
+    "page": "/purchasing/vendors",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/crm",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/finance",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 31
+  },
+  {
+    "page": "/finance/expenses/new",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/documents",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/reports",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 31
+  },
+  {
+    "page": "/settings",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/settings/roles",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 28
+  },
+  {
+    "page": "/settings/approvals",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/me",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/more",
+    "palette": "graphite",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 26
+  },
+  {
+    "page": "/",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/my-work",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/approvals",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 24
+  },
+  {
+    "page": "/tasks",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/projects",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/people",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/people/leave",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/people/attendance",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 28
+  },
+  {
+    "page": "/purchasing",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/purchasing/orders",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/purchasing/stock",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 32
+  },
+  {
+    "page": "/purchasing/vendors",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/crm",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/finance",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 31
+  },
+  {
+    "page": "/finance/expenses/new",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/documents",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/reports",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 31
+  },
+  {
+    "page": "/settings",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/settings/roles",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 28
+  },
+  {
+    "page": "/settings/approvals",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/me",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/more",
+    "palette": "midnight",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 26
+  },
+  {
+    "page": "/",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/my-work",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/approvals",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 24
+  },
+  {
+    "page": "/tasks",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/projects",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/people",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/people/leave",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/people/attendance",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 28
+  },
+  {
+    "page": "/purchasing",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/purchasing/orders",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/purchasing/stock",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 32
+  },
+  {
+    "page": "/purchasing/vendors",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/crm",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/finance",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 31
+  },
+  {
+    "page": "/finance/expenses/new",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/documents",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/reports",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 31
+  },
+  {
+    "page": "/settings",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/settings/roles",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 28
+  },
+  {
+    "page": "/settings/approvals",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/me",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/more",
+    "palette": "midnight",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 26
+  },
+  {
+    "page": "/",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/my-work",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/approvals",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 24
+  },
+  {
+    "page": "/tasks",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/projects",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/people",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/people/leave",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/people/attendance",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 28
+  },
+  {
+    "page": "/purchasing",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/purchasing/orders",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/purchasing/stock",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 32
+  },
+  {
+    "page": "/purchasing/vendors",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/crm",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/finance",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 31
+  },
+  {
+    "page": "/finance/expenses/new",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/documents",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/reports",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 31
+  },
+  {
+    "page": "/settings",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/settings/roles",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 28
+  },
+  {
+    "page": "/settings/approvals",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/me",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/more",
+    "palette": "contrast",
+    "scheme": "light",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 26
+  },
+  {
+    "page": "/",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/my-work",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/approvals",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 24
+  },
+  {
+    "page": "/tasks",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/projects",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/people",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/people/leave",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/people/attendance",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 28
+  },
+  {
+    "page": "/purchasing",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/purchasing/orders",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/purchasing/stock",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 32
+  },
+  {
+    "page": "/purchasing/vendors",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/crm",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/finance",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 31
+  },
+  {
+    "page": "/finance/expenses/new",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/documents",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/reports",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 31
+  },
+  {
+    "page": "/settings",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/settings/roles",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 28
+  },
+  {
+    "page": "/settings/approvals",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 27
+  },
+  {
+    "page": "/me",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 29
+  },
+  {
+    "page": "/more",
+    "palette": "contrast",
+    "scheme": "dark",
+    "viewport": "desktop",
+    "violations": [],
+    "passes": 26
+  },
+  {
+    "page": "/login",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -169,6 +1433,7 @@
   },
   {
     "page": "/",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -176,6 +1441,7 @@
   },
   {
     "page": "/my-work",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -183,6 +1449,7 @@
   },
   {
     "page": "/approvals",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -190,6 +1457,7 @@
   },
   {
     "page": "/tasks",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -197,6 +1465,7 @@
   },
   {
     "page": "/projects",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -204,6 +1473,7 @@
   },
   {
     "page": "/people",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -211,6 +1481,7 @@
   },
   {
     "page": "/people/leave",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -218,6 +1489,7 @@
   },
   {
     "page": "/people/attendance",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -225,6 +1497,7 @@
   },
   {
     "page": "/purchasing",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -232,6 +1505,7 @@
   },
   {
     "page": "/purchasing/orders",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -239,6 +1513,7 @@
   },
   {
     "page": "/purchasing/stock",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -246,6 +1521,7 @@
   },
   {
     "page": "/purchasing/vendors",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -253,6 +1529,7 @@
   },
   {
     "page": "/crm",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -260,6 +1537,7 @@
   },
   {
     "page": "/finance",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -267,6 +1545,7 @@
   },
   {
     "page": "/finance/expenses/new",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -274,6 +1553,7 @@
   },
   {
     "page": "/documents",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -281,6 +1561,7 @@
   },
   {
     "page": "/reports",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -288,6 +1569,7 @@
   },
   {
     "page": "/settings",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -295,6 +1577,7 @@
   },
   {
     "page": "/settings/roles",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -302,6 +1585,7 @@
   },
   {
     "page": "/settings/approvals",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -309,6 +1593,7 @@
   },
   {
     "page": "/me",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -316,6 +1601,7 @@
   },
   {
     "page": "/more",
+    "palette": "aerionix",
     "scheme": "light",
     "viewport": "mobile",
     "violations": [],
@@ -323,162 +1609,185 @@
   },
   {
     "page": "/login",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
-    "passes": 27
+    "passes": 28
   },
   {
     "page": "/",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
     "passes": 28
   },
   {
     "page": "/my-work",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
     "passes": 26
   },
   {
     "page": "/approvals",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
-    "passes": 23
+    "passes": 24
   },
   {
     "page": "/tasks",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
-    "passes": 28
+    "passes": 29
   },
   {
     "page": "/projects",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
-    "passes": 28
+    "passes": 29
   },
   {
     "page": "/people",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
-    "passes": 29
+    "passes": 30
   },
   {
     "page": "/people/leave",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
-    "violations": [],
-    "passes": 28
-  },
-  {
-    "page": "/people/attendance",
-    "scheme": "dark",
-    "viewport": "desktop",
-    "violations": [],
-    "passes": 27
-  },
-  {
-    "page": "/purchasing",
-    "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
     "passes": 29
   },
   {
-    "page": "/purchasing/orders",
+    "page": "/people/attendance",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
     "passes": 28
+  },
+  {
+    "page": "/purchasing",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "mobile",
+    "violations": [],
+    "passes": 30
+  },
+  {
+    "page": "/purchasing/orders",
+    "palette": "aerionix",
+    "scheme": "dark",
+    "viewport": "mobile",
+    "violations": [],
+    "passes": 29
   },
   {
     "page": "/purchasing/stock",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
-    "passes": 31
+    "passes": 32
   },
   {
     "page": "/purchasing/vendors",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
-    "passes": 28
+    "passes": 29
   },
   {
     "page": "/crm",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
     "passes": 29
   },
   {
     "page": "/finance",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
     "passes": 30
   },
   {
     "page": "/finance/expenses/new",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
     "passes": 26
   },
   {
     "page": "/documents",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
-    "passes": 28
+    "passes": 29
   },
   {
     "page": "/reports",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
     "passes": 30
   },
   {
     "page": "/settings",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
-    "passes": 26
+    "passes": 27
   },
   {
     "page": "/settings/roles",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
     "passes": 27
   },
   {
     "page": "/settings/approvals",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
-    "passes": 26
+    "passes": 27
   },
   {
     "page": "/me",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
     "passes": 28
   },
   {
     "page": "/more",
+    "palette": "aerionix",
     "scheme": "dark",
-    "viewport": "desktop",
+    "viewport": "mobile",
     "violations": [],
     "passes": 25
   }

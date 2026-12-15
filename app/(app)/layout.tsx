@@ -4,7 +4,7 @@ import { NAV, SETTINGS_NAV, MOBILE_NAV, quickActions } from "@/lib/nav";
 import { one, q } from "@/lib/db";
 import { INBOX_SQL } from "@/lib/approvals";
 import { NavLinks } from "@/components/nav-client";
-import { CommandPalette, NotificationBell, ThemeToggle } from "@/components/client";
+import { CommandPalette, NotificationBell, ThemePicker } from "@/components/client";
 import { LogoutButton } from "@/components/logout";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -24,12 +24,16 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <div className="shell">
       <a className="skip" href="#main">Skip to content</a>
       <aside className="sidebar" aria-label="Sidebar">
-        <div className="brand"><span className="brand-mark" aria-hidden="true">{ctx.company.brand_name[0]}</span><span>{ctx.company.brand_name}</span></div>
+        <a className="brand" href="/" style={{ textDecoration: "none", color: "inherit" }}>
+          {ctx.company.brand_name.toLowerCase() === "aerionix"
+            ? <><img src="/brand/aerionix-logo.webp" alt="Aerionix" width={155} height={22} /><span className="sr-only">Workspace home</span></>
+            : <><span className="brand-mark" aria-hidden="true">{ctx.company.brand_name[0]}</span><span>{ctx.company.brand_name}</span></>}
+        </a>
         <NavLinks items={items} />
-        {pins.length > 0 && <><div className="nav-section" id="pins-h">Pinned</div><NavLinks items={pins.map((p) => ({ href: p.path, label: p.label, icon: "★" }))} /></>}
+        {pins.length > 0 && <><div className="nav-section" id="pins-h">Pinned</div><NavLinks label="Pinned" items={pins.map((p) => ({ href: p.path, label: p.label }))} /></>}
         <div style={{ marginTop: "auto" }}>
-          {showSettings && <NavLinks items={[{ href: "/settings", label: "Settings", icon: "⚙" }]} />}
-          <NavLinks items={[{ href: "/me", label: ctx.user.name, icon: "☺" }]} />
+          {showSettings && <NavLinks label="Administration" items={[{ href: "/settings", label: "Settings" }]} />}
+          <NavLinks label="Account" items={[{ href: "/me", label: ctx.user.name }]} />
         </div>
       </aside>
       <div className="main">
@@ -38,14 +42,14 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <CommandPalette actions={quickActions(ctx)} />
           <div style={{ marginLeft: "auto" }} className="btn-row">
             <NotificationBell initialCount={unread.n} />
-            <ThemeToggle initial={ctx.user.theme} />
+            <ThemePicker mode={ctx.user.theme} palette={ctx.user.palette} companyDefault={ctx.company.default_palette} />
             <LogoutButton className="btn ghost sm hide-mobile" />
           </div>
         </div>
         {!ctx.company.setup_completed_at && showSettings && <div className="alert info" style={{ margin: "12px 24px 0" }}>Setup isn't finished. <a className="link" href="/setup">Continue the setup wizard</a>.</div>}
         <main id="main" tabIndex={-1}>{children}</main>
       </div>
-      <NavLinks className="mobile-nav" items={MOBILE_NAV.map((m) => ({ ...m, count: m.href === "/approvals" ? inbox.n : undefined }))} />
+      <NavLinks className="mobile-nav" label="Mobile" items={MOBILE_NAV.map((m) => ({ ...m, count: m.href === "/approvals" ? inbox.n : undefined }))} />
     </div>
   );
 }

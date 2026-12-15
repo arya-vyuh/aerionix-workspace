@@ -1,6 +1,6 @@
 # Aerionix Workspace: handover
 
-Status on 14/12/2026: all ten first-release modules are built, and the four required end-to-end workflows pass, plus a hire-to-employee check (34 of 34 test cases) against the production build. Expansion modules (Payroll, Sales, Meetings, Knowledge Base, Communication, Advanced Analytics, AI Assistant) are **not built**; see "Not done yet".
+Status on 14/12/2026: all ten first-release modules are built, and the four required end-to-end workflows pass, plus a hire-to-employee check (34 of 34 test cases) against the production build. Update 15/12/2026: Aerionix-styled UI and selectable themes added; 38 of 38 test cases pass. Expansion modules (Payroll, Sales, Meetings, Knowledge Base, Communication, Advanced Analytics, AI Assistant) are **not built**; see "Not done yet".
 
 Repository: `arya-vyuh/aerionix-workspace` (private). Setup, environment variables, deployment and backup are in the [README](../README.md).
 
@@ -146,7 +146,11 @@ Finance definitions (shown in the app next to the numbers): invoiced revenue exc
 
 ## 10. Design system
 
-Tokens and components live in `app/globals.css` and `components/ui.tsx`: spacing scale, type scale, light and dark themes (system default, per-user choice), brand colour from Settings with automatic black/white text for contrast, badges that always carry text (status is never shown by colour alone), tables with right-aligned numbers, KPI cards, bars, board, timeline, calendar, org chart, empty states with a next step, inline confirmations instead of browser dialogs, form errors tied to fields with `aria-describedby`, skip link, visible focus, 44 px touch targets on mobile.
+Tokens and components live in `app/globals.css` and `components/ui.tsx`. The look follows aerionix.in: black, warm ivory and gold, Space Grotesk headings, Geist text, Geist Mono uppercase labels, pill buttons, and the Aerionix wordmark in the sidebar and on the sign-in page (shown when the brand name is "Aerionix"; other brand names get a letter mark).
+
+**Themes (added 15/12/2026).** A theme is a palette plus a mode. Palettes: **Aerionix** (default), **Graphite** (neutral, uses the brand colour from Settings), **Midnight** (deep blue and cyan), **High contrast**. Each has a light and a dark mode, and mode can follow the device. An admin sets the company default under Settings > Company (also step 2 of the setup wizard); each person can pick their own from the Theme button in the top bar or under My profile, and "Use company default" clears it. Stored in `companies.default_palette` and `users.palette` / `users.theme` (migration `005_themes.sql`), applied server-side as `data-palette` and `data-theme` on `<html>`, so there is no flash on load. Every palette defines the same tokens, so adding a fifth is one CSS block plus one entry in `PALETTES` (`components/client.tsx`) and the two enum checks. Screenshots: `docs/screenshots/themes/`.
+
+Also in the system: spacing and type scales, badges that always carry text (status is never shown by colour alone), tables with right-aligned numbers, KPI cards, bars, board, timeline, calendar, org chart, empty states with a next step, inline confirmations instead of browser dialogs, form errors tied to fields with `aria-describedby`, skip link, visible focus, 44 px touch targets on mobile, motion disabled under "reduce motion".
 
 ## 11. Integrations and what is not connected
 
@@ -169,13 +173,14 @@ Run on 14/12/2026 against the production build (`next build && next start`), fre
 | C. Customer to project | 5 | pass |
 | D. Access control (URLs, API, search, downloads, exports, cross-company, module disable) | 5 | pass |
 | E. Hire to employee, then invite the same record (extra) | 2 | pass |
-| Total incl. suite wrappers | 34 | 34 pass, 0 fail |
+| F. Themes (personal choice, company default, admin only) | 3 | 3 pass |
+| Total incl. suite wrappers (rerun 15/12/2026) | 38 | 38 pass, 0 fail |
 
 Also: `tsc --noEmit` clean; `next build` clean with no warnings; a role smoke test renders 40 pages as five roles with no server errors (forbidden pages return 404 or a "no access" state).
 
 ## 13. Accessibility
 
-Automated: axe-core 4.14 with WCAG 2.0, 2.1 and 2.2 A/AA rules on 23 key pages, light and dark themes on desktop (1366×900) and light on mobile (390×844): **69 page checks, 0 violations** (`docs/test-results/a11y.json`). Issues found and fixed during the audit: brand-button contrast in dark mode, calendar grid semantics, a mislabelled toolbar.
+Automated: axe-core 4.14 with WCAG 2.0, 2.1 and 2.2 A/AA rules on 23 key pages, in all four palettes in light and dark on desktop (1366×900) and the Aerionix palette in light and dark on mobile (390×844), rerun 15/12/2026: **224 page checks, 0 violations** (`docs/test-results/a11y.json`). Issues found and fixed during the audit: brand-button contrast in dark mode, calendar grid semantics, a mislabelled toolbar.
 
 Not yet done: manual screen-reader passes (NVDA, VoiceOver) and a manual keyboard walkthrough of every flow. Automated tools catch roughly a third of WCAG issues, so treat this as necessary but not sufficient.
 

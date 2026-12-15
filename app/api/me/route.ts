@@ -6,6 +6,7 @@ import { one } from "@/lib/db";
 export const PATCH = api(async (ctx, req) => {
   const b = await body(req, z.object({
     theme: z.enum(["light", "dark", "system"]).optional(),
+    palette: z.enum(["aerionix", "graphite", "midnight", "contrast"]).nullable().optional(),
     personal_email: z.string().email().or(z.literal("")).nullable().optional(),
     personal_phone: z.string().max(40).nullable().optional(),
     address: z.string().max(500).nullable().optional(),
@@ -14,7 +15,8 @@ export const PATCH = api(async (ctx, req) => {
     skills: z.array(z.string().max(60)).max(40).optional(),
   }).strict());
   if (b.theme) await one(`update users set theme=$2 where id=$1`, [ctx.user.id, b.theme]);
-  const { theme, ...personal } = b;
+  if (b.palette !== undefined) await one(`update users set palette=$2 where id=$1`, [ctx.user.id, b.palette]);
+  const { theme, palette, ...personal } = b;
   const keys = Object.keys(personal) as (keyof typeof personal)[];
   if (keys.length && ctx.employee) {
     const sets = keys.map((k, i) => `${k} = $${i + 2}`).join(", ");

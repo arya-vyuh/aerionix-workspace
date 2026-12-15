@@ -7,217 +7,242 @@ TAP version 13
     # Subtest: engineer raises a purchase request against the project
     ok 1 - engineer raises a purchase request against the project
       ---
-      duration_ms: 45.65788
+      duration_ms: 21.849211
       type: 'test'
       ...
     # Subtest: engineer cannot run the RFQ (procurement only)
     ok 2 - engineer cannot run the RFQ (procurement only)
       ---
-      duration_ms: 25.960029
+      duration_ms: 13.380923
       type: 'test'
       ...
     # Subtest: procurement compares three quotes on delivered cost, capacity, lead time and one-time charges
     ok 3 - procurement compares three quotes on delivered cost, capacity, lead time and one-time charges
       ---
-      duration_ms: 225.636539
+      duration_ms: 78.945141
       type: 'test'
       ...
     # Subtest: procurement selects the lowest total delivered cost; it goes to approval
     ok 4 - procurement selects the lowest total delivered cost; it goes to approval
       ---
-      duration_ms: 50.549045
+      duration_ms: 28.824608
       type: 'test'
       ...
     # Subtest: nobody can skip a step or approve their own request
     ok 5 - nobody can skip a step or approve their own request
       ---
-      duration_ms: 38.993462
+      duration_ms: 25.413087
       type: 'test'
       ...
     # Subtest: department head and management approve; the PR becomes approved
     ok 6 - department head and management approve; the PR becomes approved
       ---
-      duration_ms: 71.892655
+      duration_ms: 42.016203
       type: 'test'
       ...
     # Subtest: stores cannot issue a PO; procurement issues it in the legal entity's name
     ok 7 - stores cannot issue a PO; procurement issues it in the legal entity's name
       ---
-      duration_ms: 53.499665
+      duration_ms: 37.816627
       type: 'test'
       ...
     # Subtest: stores receives 5,000 units: stock +5,000 exactly, 15,000 outstanding
     ok 8 - stores receives 5,000 units: stock +5,000 exactly, 15,000 outstanding
       ---
-      duration_ms: 47.863151
+      duration_ms: 34.856883
       type: 'test'
       ...
     # Subtest: retrying the same receipt (and a concurrent double-click) leaves stock unchanged
     ok 9 - retrying the same receipt (and a concurrent double-click) leaves stock unchanged
       ---
-      duration_ms: 55.262144
+      duration_ms: 51.497692
       type: 'test'
       ...
     # Subtest: project owner sees the delivery
     ok 10 - project owner sees the delivery
       ---
-      duration_ms: 54.570763
+      duration_ms: 40.23414
       type: 'test'
       ...
     # Subtest: finance records the supplier bill; report reconciles billed vs remaining commitment without double counting
     ok 11 - finance records the supplier bill; report reconciles billed vs remaining commitment without double counting
       ---
-      duration_ms: 141.253791
+      duration_ms: 101.107494
       type: 'test'
       ...
     1..11
 ok 1 - A. Purchase to delivery
   ---
-  duration_ms: 1278.700878
+  duration_ms: 769.399531
   type: 'test'
   ...
 # Subtest: B. Employee leave
     # Subtest: employee submits leave
     ok 1 - employee submits leave
       ---
-      duration_ms: 55.359339
+      duration_ms: 34.381286
       type: 'test'
       ...
     # Subtest: manager sees it in Approvals and approves it
     ok 2 - manager sees it in Approvals and approves it
       ---
-      duration_ms: 69.458705
+      duration_ms: 46.920052
       type: 'test'
       ...
     # Subtest: employee is notified
     ok 3 - employee is notified
       ---
-      duration_ms: 14.277334
+      duration_ms: 8.657206
       type: 'test'
       ...
     # Subtest: balance updates exactly once
     ok 4 - balance updates exactly once
       ---
-      duration_ms: 27.937611
+      duration_ms: 26.773264
       type: 'test'
       ...
     # Subtest: team calendar shows the absence
     ok 5 - team calendar shows the absence
       ---
-      duration_ms: 32.615025
+      duration_ms: 30.579361
       type: 'test'
       ...
     # Subtest: another employee cannot see the private reason
     ok 6 - another employee cannot see the private reason
       ---
-      duration_ms: 103.891823
+      duration_ms: 86.339062
       type: 'test'
       ...
     1..6
 ok 2 - B. Employee leave
   ---
-  duration_ms: 563.827343
+  duration_ms: 501.541658
   type: 'test'
   ...
 # Subtest: C. Customer to project
     # Subtest: a project can't be created before the deal is won
     ok 1 - a project can't be created before the deal is won
       ---
-      duration_ms: 15.743228
+      duration_ms: 11.747238
       type: 'test'
       ...
     # Subtest: sales marks the opportunity won and creates a project from it
     ok 2 - sales marks the opportunity won and creates a project from it
       ---
-      duration_ms: 69.620656
+      duration_ms: 45.471103
       type: 'test'
       ...
     # Subtest: the project keeps the customer, contact and opportunity link
     ok 3 - the project keeps the customer, contact and opportunity link
       ---
-      duration_ms: 64.262781
+      duration_ms: 38.413561
       type: 'test'
       ...
     # Subtest: a manager assigns a milestone and a task
     ok 4 - a manager assigns a milestone and a task
       ---
-      duration_ms: 39.170322
+      duration_ms: 21.143651
       type: 'test'
       ...
     # Subtest: the task appears immediately in the assignee's My Work and on the project board
     ok 5 - the task appears immediately in the assignee's My Work and on the project board
       ---
-      duration_ms: 88.919521
+      duration_ms: 63.886394
       type: 'test'
       ...
     1..5
 ok 3 - C. Customer to project
   ---
-  duration_ms: 513.073865
+  duration_ms: 403.825534
   type: 'test'
   ...
 # Subtest: D: access control
     # Subtest: an employee cannot open another employee's private HR file by URL, API, search or download
     ok 1 - an employee cannot open another employee's private HR file by URL, API, search or download
       ---
-      duration_ms: 136.676893
+      duration_ms: 77.20623
       type: 'test'
       ...
     # Subtest: the employee and authorised HR can open it, and every download is audited
     ok 2 - the employee and authorised HR can open it, and every download is audited
       ---
-      duration_ms: 43.640367
+      duration_ms: 27.986353
       type: 'test'
       ...
     # Subtest: a department manager sees only authorised records
     ok 3 - a department manager sees only authorised records
       ---
-      duration_ms: 149.581585
+      duration_ms: 109.409065
       type: 'test'
       ...
     # Subtest: a user in one company cannot retrieve another company's records
     ok 4 - a user in one company cannot retrieve another company's records
       ---
-      duration_ms: 129.247674
+      duration_ms: 124.445216
       type: 'test'
       ...
     # Subtest: disabling a module removes its entry points and blocks its API; re-enabling restores data
     ok 5 - disabling a module removes its entry points and blocks its API; re-enabling restores data
       ---
-      duration_ms: 151.922178
+      duration_ms: 124.274562
       type: 'test'
       ...
     1..5
 ok 4 - D: access control
   ---
-  duration_ms: 777.670689
+  duration_ms: 598.653415
   type: 'test'
   ...
 # Subtest: E. Hire to employee and invite
     # Subtest: HR hires the candidate; the employee record carries the candidate's details
     ok 1 - HR hires the candidate; the employee record carries the candidate's details
       ---
-      duration_ms: 45.705014
+      duration_ms: 35.470961
       type: 'test'
       ...
     # Subtest: an admin invites that same employee; no duplicate record is created
     ok 2 - an admin invites that same employee; no duplicate record is created
       ---
-      duration_ms: 41.165122
+      duration_ms: 40.437373
       type: 'test'
       ...
     1..2
 ok 5 - E. Hire to employee and invite
   ---
-  duration_ms: 177.244165
+  duration_ms: 157.160696
   type: 'test'
   ...
-1..5
-# tests 34
+# Subtest: F. Themes
+    # Subtest: everyone starts on the company default (Aerionix)
+    ok 1 - everyone starts on the company default (Aerionix)
+      ---
+      duration_ms: 18.461527
+      type: 'test'
+      ...
+    # Subtest: a personal theme is saved for that user only
+    ok 2 - a personal theme is saved for that user only
+      ---
+      duration_ms: 47.130153
+      type: 'test'
+      ...
+    # Subtest: only an admin can change the company default; it applies to people without a personal choice
+    ok 3 - only an admin can change the company default; it applies to people without a personal choice
+      ---
+      duration_ms: 74.519609
+      type: 'test'
+      ...
+    1..3
+ok 6 - F. Themes
+  ---
+  duration_ms: 217.310518
+  type: 'test'
+  ...
+1..6
+# tests 38
 # suites 0
-# pass 34
+# pass 38
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 3977.303023
+# duration_ms 3404.9413

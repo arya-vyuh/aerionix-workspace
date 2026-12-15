@@ -12,10 +12,14 @@ export default async function Home() {
   const ms = Date.now() - t0;
   const hour = Number(new Date().toLocaleString("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", hour12: false }));
   return <div className="content">
-    <PageHead title={`Good ${hour < 12 ? "morning" : hour < 17 ? "afternoon" : "evening"}, ${ctx.user.name.split(" ")[0]}`} meta={new Date().toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", weekday: "long", day: "2-digit", month: "long", year: "numeric" })}
-      actions={<a className="btn primary" href="/my-work">Open My Work</a>} />
+    <section className="hero" aria-labelledby="greet">
+      <div><p className="eyebrow">{new Date().toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", weekday: "long", day: "2-digit", month: "long", year: "numeric" })}</p>
+        <h1 id="greet">Good {hour < 12 ? "morning" : hour < 17 ? "afternoon" : "evening"}, {ctx.user.name.split(" ")[0]}</h1>
+        <p className="muted" style={{ margin: "6px 0 0" }}>{me.overdue.length ? `${me.overdue.length} overdue, ` : ""}{me.today.length} due today or in progress, {me.inbox} waiting on your approval.</p></div>
+      <div className="btn-row"><a className="btn primary" href="/my-work">Open My Work</a>{me.inbox > 0 && <a className="btn" href="/approvals">Review approvals</a>}</div>
+    </section>
 
-    <h2>My work</h2>
+    <div className="section-title" style={{ marginTop: 0 }}><h2>My work</h2></div>
     <div className="grid g4" style={{ marginBottom: 16 }}>
       <Kpi label="Due today or in progress" value={me.today.length} href="/my-work?filter=today" hint={`${me.tasks.length} open in total`} />
       <Kpi label="Overdue" value={me.overdue.length} href="/my-work?filter=overdue" hint={me.overdue.length ? "Needs attention" : "Nothing overdue"} />
@@ -36,7 +40,7 @@ export default async function Home() {
     </div>
 
     {team && <>
-      <h2>My team{team.teamSize ? ` (${team.teamSize})` : ""}</h2>
+      <div className="section-title"><h2>My team{team.teamSize ? ` (${team.teamSize})` : ""}</h2></div>
       <div className="grid g4" style={{ marginBottom: 16 }}>
         <Kpi label="Overdue team tasks" value={team.overdue.length} href="/tasks?scope=team&overdue=1" />
         <Kpi label="Blocked tasks" value={team.blockedTasks.length} href="/tasks?scope=team&status=blocked" />
@@ -52,7 +56,7 @@ export default async function Home() {
     </>}
 
     {co && <>
-      <h2>Company</h2>
+      <div className="section-title"><h2>Company</h2></div>
       <div className="grid g4" style={{ marginBottom: 16 }}>
         <Kpi label="Projects on track" value={`${co.health.find((h) => h.health === "on_track")?.n ?? 0} / ${co.health.reduce((s, h) => s + h.n, 0)}`} href="/projects?status=active" hint={`${co.health.find((h) => h.health === "at_risk")?.n ?? 0} at risk · ${co.health.find((h) => h.health === "off_track")?.n ?? 0} off track`} />
         {co.poOpen && <Kpi label="Outstanding purchase commitments" value={inrShort(co.poOpen.open_commit)} href="/purchasing/orders?status=partially_received" hint={`${co.poOpen.n} open PO(s), before GST`} />}

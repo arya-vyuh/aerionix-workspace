@@ -3,10 +3,23 @@ import { useState } from "react";
 import { apiFetch } from "./client";
 
 function AuthShell({ title, children }: { title: string; children: React.ReactNode }) {
-  return <main id="main" style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 16 }}>
-    <div className="card" style={{ width: "min(420px, 100%)", padding: 28 }}>
-      <div className="brand" style={{ padding: 0, marginBottom: 16 }}><span className="brand-mark" aria-hidden="true">A</span><span>Aerionix Workspace</span></div>
-      <h1 style={{ fontSize: 20, marginBottom: 16 }}>{title}</h1>{children}</div></main>;
+  return <div className="auth">
+    <aside className="auth-side" aria-label="Aerionix">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/aerionix-logo.webp" alt="Aerionix" width={170} height={24} />
+      <div>
+        <p className="auth-eyebrow">Workspace</p>
+        <p className="auth-tagline">Powering the next generation of Indian UAVs.</p>
+        <p className="auth-sub">People, projects, purchasing and finance in one connected place.</p>
+      </div>
+      <p className="auth-foot">Aerionix Workspace</p>
+    </aside>
+    <main id="main" className="auth-main">
+      <div className="auth-card">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="auth-logo-sm" src="/brand/aerionix-logo.webp" alt="Aerionix" width={150} height={21} />
+        <p className="auth-word" aria-hidden="true">AERIONIX WORKSPACE</p>
+        <h1>{title}</h1>{children}</div></main></div>;
 }
 
 function useSubmit(fn: (fd: FormData) => Promise<void>) {
