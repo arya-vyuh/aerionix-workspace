@@ -33,7 +33,9 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
 
   if (step === 1) body = <Card title="Branding">
     <Form action="/api/settings/company" method="PATCH" redirect={next} submitLabel="Save and continue" initial={c} extra={{ setup_step: 2 }}
-      fields={[{ name: "brand_color", label: "Brand colour", type: "color", help: "Used for buttons and highlights. Text on it is checked for contrast in both themes." }]} />
+      fields={[{ name: "default_palette", label: "Default theme", type: "select", required: true, help: "People can choose their own theme later under My profile.",
+        options: [{ value: "aerionix", label: "Aerionix (black, ivory, gold)" }, { value: "graphite", label: "Graphite (neutral + brand colour)" }, { value: "midnight", label: "Midnight (deep blue)" }, { value: "contrast", label: "High contrast" }] },
+        { name: "brand_color", label: "Brand colour (used by the Graphite theme)", type: "color", help: "Text on it switches between black and white for contrast." }]} />
   </Card>;
 
   if (step === 2) {

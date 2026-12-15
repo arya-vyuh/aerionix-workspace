@@ -8,6 +8,7 @@ export const PATCH = api(async (ctx, req) => {
     brand_name: z.string().min(2).max(80).optional(), legal_name: z.string().min(2).max(160).optional(), legal_address: zOptText, gstin: zOptText, pan: zOptText,
     brand_color: z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a hex colour like #4f46e5").optional(), currency: z.string().length(3).optional(),
     date_format: z.enum(["DD/MM/YYYY"]).optional(), timezone: z.string().optional(), attendance_location_mode: z.enum(["off", "optional", "required"]).optional(),
+    default_palette: z.enum(["aerionix", "graphite", "midnight", "contrast"]).optional(),
     setup_step: z.number().int().min(0).max(10).optional(), setup_complete: z.boolean().optional(),
   }));
   const { setup_complete, ...rest } = b;

@@ -21,7 +21,9 @@ export default async function Page() {
       <Card title="Brand and legal entity">
         <p className="muted" style={{ marginTop: 0 }}>The brand name appears in the app. The legal entity is printed on purchase orders and invoices. Existing POs keep the entity they were issued under.</p>
         <Form action="/api/settings/company" method="PATCH" initial={c} fields={[
-          [{ name: "brand_name", label: "Brand name", required: true }, { name: "brand_color", label: "Brand colour", type: "color" }],
+          [{ name: "brand_name", label: "Brand name", required: true }, { name: "default_palette", label: "Default theme", type: "select", required: true, help: "Everyone starts on this theme and can pick their own under My profile.",
+            options: [{ value: "aerionix", label: "Aerionix (black, ivory, gold)" }, { value: "graphite", label: "Graphite (neutral + brand colour)" }, { value: "midnight", label: "Midnight (deep blue)" }, { value: "contrast", label: "High contrast" }] }],
+          { name: "brand_color", label: "Brand colour (used by the Graphite theme)", type: "color" },
           { name: "legal_name", label: "Legal entity name", required: true, full: true },
           { name: "legal_address", label: "Registered address", type: "textarea", full: true },
           [{ name: "gstin", label: "GSTIN" }, { name: "pan", label: "PAN" }]]} />

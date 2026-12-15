@@ -139,15 +139,60 @@ export function ActionButton(props: {
 }
 
 // ---------------- Theme ----------------
-export function ThemeToggle({ initial }: { initial: string }) {
-  const [theme, setTheme] = useState(initial);
+export const PALETTES = [
+  { key: "aerionix", name: "Aerionix", note: "Black, ivory and gold", swatch: ["#0b0a08", "#c99a52", "#f6f3ee"] },
+  { key: "graphite", name: "Graphite", note: "Neutral with your brand colour", swatch: ["#17171c", "#4f46e5", "#fbfbfc"] },
+  { key: "midnight", name: "Midnight", note: "Deep blue and cyan", swatch: ["#0a1424", "#38bdf8", "#f3f6fb"] },
+  { key: "contrast", name: "High contrast", note: "Maximum legibility", swatch: ["#000000", "#ffd400", "#ffffff"] },
+] as const;
+
+function applyTheme(mode: string, palette: string) {
+  const t = mode === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : mode;
+  document.documentElement.dataset.theme = t;
+  document.documentElement.dataset.palette = palette;
+}
+
+/** Theme picker: choose a colour theme and light, dark or system mode. Saved to the person's profile. */
+export function ThemePicker({ mode: m0, palette: p0, companyDefault, inline }: { mode: string; palette: string | null; companyDefault: string; inline?: boolean }) {
+  const [mode, setMode] = useState(m0);
+  const [palette, setPalette] = useState<string | null>(p0);
+  const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const uid = useId();
+  const router = useRouter();
+  const effective = palette ?? companyDefault;
+  useEffect(() => { applyTheme(mode, effective); }, [mode, effective]);
   useEffect(() => {
-    const t = theme === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
-    document.documentElement.dataset.theme = t;
-  }, [theme]);
-  const next = theme === "light" ? "dark" : theme === "dark" ? "system" : "light";
-  return <button type="button" className="btn ghost sm" aria-label={`Theme: ${theme}. Switch to ${next}`} onClick={() => { setTheme(next); apiFetch("/api/me", { method: "PATCH", body: { theme: next } }).catch(() => {}); }}>
-    {theme === "dark" ? "☾" : theme === "light" ? "☀" : "◐"} <span className="hide-mobile">{theme[0].toUpperCase() + theme.slice(1)}</span></button>;
+    if (!open) return;
+    const close = (e: MouseEvent) => { if (!wrap.current?.contains(e.target as Node)) setOpen(false); };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", close); document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("mousedown", close); document.removeEventListener("keydown", key); };
+  }, [open]);
+  const save = (body: Record<string, unknown>) => apiFetch("/api/me", { method: "PATCH", body }).then(() => { if (inline) router.refresh(); }).catch(() => {});
+  const panel = (
+    <div className="theme-panel">
+      <fieldset><legend>Theme</legend>
+        <div className="theme-grid">{PALETTES.map((p) => (
+          <label key={p.key} className="theme-opt">
+            <input type="radio" name={`${uid}-pal`} checked={effective === p.key} onChange={() => { setPalette(p.key); save({ palette: p.key }); }} />
+            <span className="swatch" aria-hidden="true">{p.swatch.map((c) => <i key={c} style={{ background: c }} />)}</span>
+            <span><strong>{p.name}</strong>{companyDefault === p.key && <span className="subtle"> · company default</span>}<br /><span className="subtle">{p.note}</span></span>
+          </label>))}</div>
+      </fieldset>
+      <fieldset><legend>Mode</legend>
+        <div className="seg">{[["light", "Light"], ["dark", "Dark"], ["system", "Match device"]].map(([v, l]) => (
+          <label key={v}><input type="radio" name={`${uid}-mode`} checked={mode === v} onChange={() => { setMode(v); save({ theme: v }); }} /><span>{l}</span></label>))}</div>
+      </fieldset>
+      {palette && palette !== companyDefault && <button type="button" className="btn sm ghost" onClick={() => { setPalette(null); save({ palette: null }); }}>Use company default</button>}
+    </div>);
+  if (inline) return panel;
+  return (
+    <div className="theme-wrap" ref={wrap}>
+      <button type="button" className="btn ghost sm" aria-expanded={open} aria-haspopup="dialog" aria-controls={`${uid}-pop`} onClick={() => setOpen((o) => !o)}>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" /></svg> <span className="hide-mobile">Theme</span><span className="sr-only">Choose theme</span></button>
+      {open && <div id={`${uid}-pop`} role="dialog" aria-label="Choose theme" className="theme-pop">{panel}</div>}
+    </div>);
 }
 
 // ---------------- Command palette: global search + quick actions ----------------
@@ -222,7 +267,7 @@ export function NotificationBell({ initialCount }: { initialCount: number }) {
   return (
     <div className="menu" ref={ref}>
       <button type="button" className="btn ghost" aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(!open)} aria-label={`Notifications, ${count} unread`}>
-        🔔 {count > 0 && <span className="badge bad plain">{count}</span>}</button>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg> {count > 0 && <span className="badge bad plain">{count}</span>}</button>
       {open && (
         <div role="menu" style={{ width: 360, maxHeight: 440, overflow: "auto" }}>
           <div style={{ display: "flex", justifyContent: "space-between", padding: "6px 10px" }}>

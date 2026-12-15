@@ -1,7 +1,7 @@
 import { need, usersOptions } from "@/lib/page";
 import { q, one } from "@/lib/db";
 import { PageHead, Card, Table } from "@/components/ui";
-import { Form } from "@/components/client";
+import { Form, ThemePicker } from "@/components/client";
 import { MfaSetup, RevokeSession } from "@/components/me-client";
 import { date, dateTime, rel, label, todayIST } from "@/lib/format";
 export const metadata = { title: "My profile" };
@@ -32,6 +32,7 @@ export default async function Page() {
         </Card>
       </div>
       <div className="stack">
+        <Card title="Appearance"><ThemePicker inline mode={ctx.user.theme} palette={ctx.user.palette} companyDefault={ctx.company.default_palette} /></Card>
         <Card title="Two-step sign-in"><p style={{ marginTop: 0 }}>{ctx.user.mfaEnabled ? "On. A code from your authenticator app is required at each sign-in." : "Off. Turn it on to protect your account with a code from an authenticator app."}</p><MfaSetup enabled={!!ctx.user.mfaEnabled} /></Card>
         <Card title="My roles">{roles.map((r, i) => <div key={i}>{r.name} <span className="subtle">({label(r.scope_type)}{r.scope_name ? `: ${r.scope_name}` : ""})</span></div>)}</Card>
         <Card title="Delegate my approvals">
